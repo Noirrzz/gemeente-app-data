@@ -1,4 +1,4 @@
-name: Werk aan de weg bijwerken
+name: Werk aan de weg en nieuws bijwerken
 
 on:
   schedule:
@@ -18,10 +18,13 @@ jobs:
           python-version: "3.12"
       - name: Werk aan de weg ophalen bij NDW
         run: python werk.py
+      - name: Gemeentenieuws ophalen
+        run: python nieuws.py
+        continue-on-error: true   # lukt het nieuws even niet, dan toch het werk aan de weg opslaan
       - name: Opslaan in de repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add werk
-          git diff --cached --quiet || git commit -m "Werk aan de weg bijgewerkt"
+          git add werk nieuws
+          git diff --cached --quiet || git commit -m "Werk aan de weg en nieuws bijgewerkt"
           git push
